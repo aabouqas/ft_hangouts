@@ -24,7 +24,7 @@ class SmsReceiver : BroadcastReceiver() {
                     contactId = db.insertContact(
                         Contact(
                             id = 0,
-                            firstName = "Unknown",
+                            firstName = senderNumber,
                             lastName = "",
                             phone = senderNumber,
                             email = "",

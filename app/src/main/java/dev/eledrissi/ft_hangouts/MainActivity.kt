@@ -1,18 +1,22 @@
 package dev.eledrissi.ft_hangouts
 
+import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.ListView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.example.fthangouts.DatabaseHelper
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -59,11 +63,18 @@ class MainActivity : BaseActivity() {
         supportActionBar?.setDisplayShowHomeEnabled(true)
 
         contactsList = dbHelper.getAllContactsList().toMutableList()
-        adapter = ContactAdapter(this, contactsList) { contact ->
-            val intent = Intent(this, ChatActivity::class.java)
-            intent.putExtra("contact_id", contact.id)
-            startActivity(intent)
-        }
+        adapter = ContactAdapter(
+            this,
+            contactsList,
+            onMessageClicked =  { contact ->
+                val intent = Intent(this, ChatActivity::class.java)
+                intent.putExtra("contact_id", contact.id)
+                startActivity(intent)
+            },
+            onCallClicked = { contact ->
+                makeDirectCall(contact.phone)
+            }
+        )
         listView.adapter = adapter
 
         listView.setOnItemClickListener { parent, view, position, id ->
@@ -72,6 +83,22 @@ class MainActivity : BaseActivity() {
             intent.putExtra("contact_id", selectedContact.id)
             startActivity(intent)
             // Handle contact selection here
+        }
+    }
+
+    private fun makeDirectCall(phoneNumber: String) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE)
+            == PackageManager.PERMISSION_GRANTED
+        ) {
+            val callIntent = Intent(Intent.ACTION_CALL, Uri.parse("tel:$phoneNumber"))
+            startActivity(callIntent)
+        } else {
+            val REQUEST_CALL_PERMISSION = 0
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.CALL_PHONE),
+                REQUEST_CALL_PERMISSION
+            )
         }
     }
 

@@ -10,6 +10,7 @@ import android.widget.ArrayAdapter
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.content.ContextCompat
 import com.example.fthangouts.DatabaseHelper
 import dev.eledrissi.ft_hangouts.R
 import dev.eledrissi.ft_hangouts.moduls.Contact
@@ -17,7 +18,7 @@ import dev.eledrissi.ft_hangouts.utils.ContactActions
 import androidx.core.net.toUri
 
 
-class ContactAdapter(context: Context, contacts: List<Contact>, private val onMessageClicked: (contact: Contact) -> Unit) : ArrayAdapter<Contact>(context, 0, contacts) {
+class ContactAdapter(context: Context, contacts: List<Contact>, private val onMessageClicked: (contact: Contact) -> Unit, val onCallClicked: (contact: Contact) -> Unit) : ArrayAdapter<Contact>(context, 0, contacts) {
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView ?: LayoutInflater.from(context).inflate(R.layout.item_contact, parent, false)
         val firstName = view.findViewById<TextView>(R.id.contact_name)
@@ -31,14 +32,17 @@ class ContactAdapter(context: Context, contacts: List<Contact>, private val onMe
         phone.text = contact.phone
 
         btnCall.setOnClickListener { anchorView ->
-            val intent = Intent(Intent.ACTION_DIAL, "tel:${contact.phone}".toUri())
-            context.startActivity(intent)
+            onCallClicked(contact)
+//            val intent = Intent(Intent.ACTION_CALL, "tel:${contact.phone}".toUri())
+//            context.startActivity(intent)
         }
         btnMsg.setOnClickListener { anchorView ->
             onMessageClicked(contact)
         }
         return view
     }
+
+
 
     fun refresh(contacts: List<Contact>) {
         clear()
