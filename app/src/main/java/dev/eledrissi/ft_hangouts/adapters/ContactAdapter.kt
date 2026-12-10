@@ -1,48 +1,48 @@
-package dev.eledrissi.ft_hangouts
+package dev.eledrissi.ft_hangouts.adapters
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.appcompat.widget.PopupMenu
 import com.example.fthangouts.DatabaseHelper
+import dev.eledrissi.ft_hangouts.R
 import dev.eledrissi.ft_hangouts.moduls.Contact
+import dev.eledrissi.ft_hangouts.utils.ContactActions
+import androidx.core.net.toUri
 
 
-class ContactAdapter(context: Context, private val contacts: List<Contact>, private val onOptionSelected: (Contact, ContactActions) -> Unit) : ArrayAdapter<Contact>(context, 0, contacts) {
-    private val dbHelper = DatabaseHelper(context)
-
+class ContactAdapter(context: Context, contacts: List<Contact>, private val onMessageClicked: (contact: Contact) -> Unit) : ArrayAdapter<Contact>(context, 0, contacts) {
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView ?: LayoutInflater.from(context).inflate(R.layout.item_contact, parent, false)
         val firstName = view.findViewById<TextView>(R.id.contact_name)
         val phone = view.findViewById<TextView>(R.id.contact_phone)
-        val btnMenu = view.findViewById<ImageButton>(R.id.btn_menu)
+        val btnCall = view.findViewById<ImageButton>(R.id.btn_call)
+        val btnMsg = view.findViewById<ImageButton>(R.id.btn_msg)
 
-        firstName.text = contacts[position].firstName
-        phone.text = contacts[position].phone
+        val contact = getItem(position) ?: return view
 
-        btnMenu.setOnClickListener { anchorView ->
-            val popup = androidx.appcompat.widget.PopupMenu(context, anchorView)
-            popup.menuInflater.inflate(R.menu.contact_item_menu, popup.menu)
+        firstName.text = contact.firstName
+        phone.text = contact.phone
 
-            popup.setOnMenuItemClickListener { menuItem ->
-                val currentContact = contacts[position]
-                when (menuItem.itemId) {
-                    R.id.action_edit -> {
-                        onOptionSelected(currentContact, ContactActions.EDIT)
-                        true
-                    }
-                    R.id.action_delete -> {
-                        onOptionSelected(currentContact, ContactActions.DELETE)
-                        true
-                    }
-                    else -> false
-                }
-            }
-            popup.show()
+        btnCall.setOnClickListener { anchorView ->
+            val intent = Intent(Intent.ACTION_DIAL, "tel:${contact.phone}".toUri())
+            context.startActivity(intent)
+        }
+        btnMsg.setOnClickListener { anchorView ->
+            onMessageClicked(contact)
         }
         return view
+    }
+
+    fun refresh(contacts: List<Contact>) {
+        clear()
+        addAll(contacts)
+        notifyDataSetChanged()
     }
 }

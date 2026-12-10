@@ -1,6 +1,5 @@
 package com.example.fthangouts
 
-import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
@@ -13,7 +12,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     companion object {
         const val DATABASE_NAME = "ft_hangouts.db"
-        const val DATABASE_VERSION = 2
+        const val DATABASE_VERSION = 3
 
         // Contacts Table
         const val TABLE_CONTACTS = "contacts"
@@ -31,6 +30,9 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         const val COL_MSG_CONTENT = "content"
         const val COL_MSG_TIMESTAMP = "timestamp"
         const val COL_MSG_IS_SENT = "is_sent"
+
+        const val COL_CONTACT_CREATED_AT = "created_at"
+        const val COL_CONTACT_UPDATED_AT = "updated_at"
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -42,7 +44,9 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
                 $COL_CONTACT_LAST_NAME TEXT,
                 $COL_CONTACT_PHONE TEXT NOT NULL UNIQUE,
                 $COL_CONTACT_EMAIL TEXT,
-                $COL_CONTACT_ADDRESS TEXT
+                $COL_CONTACT_ADDRESS TEXT,
+                $COL_CONTACT_CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                $COL_CONTACT_UPDATED_AT TIMESTAMP DEFAULT NULL
             )
         """.trimIndent()
 
@@ -69,8 +73,8 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         // Drop older tables if version changes and recreate them
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_CONTACTS")
         db.execSQL("DROP TABLE IF EXISTS $TABLE_MESSAGES")
+        db.execSQL("DROP TABLE IF EXISTS $TABLE_CONTACTS")
         onCreate(db)
     }
 
@@ -132,13 +136,34 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
     fun getContactById(id: Long): Contact? {
         val db = readableDatabase
         val cursor = db.rawQuery("SELECT * FROM $TABLE_CONTACTS WHERE $COL_CONTACT_ID = ?", arrayOf(id.toString()))
-        if (cursor.count == 0) return null
+        if (cursor.count == 0) {
+            cursor.close()
+            return null
+        }
          cursor.moveToFirst()
         val firstName = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_FIRST_NAME))
         val lastName = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_LAST_NAME))
         val phone = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_PHONE))
         val email = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_EMAIL))
         val address = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_ADDRESS))
+        cursor.close()
+        return Contact(id, firstName, lastName, phone, email, address)
+    }
+
+    fun getContactByPhoneNumber(phoneNumber: String): Contact? {
+        val db = readableDatabase
+        val cursor = db.rawQuery("SELECT * FROM $TABLE_CONTACTS WHERE $COL_CONTACT_PHONE = ?", arrayOf(phoneNumber))
+        if (cursor.count == 0) {
+            cursor.close()
+            return null
+        }
+        cursor.moveToFirst()
+        val firstName = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_FIRST_NAME))
+        val lastName = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_LAST_NAME))
+        val phone = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_PHONE))
+        val email = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_EMAIL))
+        val address = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_ADDRESS))
+        val id = cursor.getLong(cursor.getColumnIndexOrThrow(COL_CONTACT_ID))
         cursor.close()
         return Contact(id, firstName, lastName, phone, email, address)
     }

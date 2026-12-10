@@ -6,53 +6,88 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.Manifest
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.telephony.SmsManager
+import android.util.Log
 import android.widget.EditText
+import android.widget.ImageButton
+import android.widget.ListView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.RecyclerView
 import com.example.fthangouts.DatabaseHelper
-import dev.eledrissi.ft_hangouts.MessageAdapter
+import dev.eledrissi.ft_hangouts.adapters.MessageAdapter
 import dev.eledrissi.ft_hangouts.moduls.Contact
 import dev.eledrissi.ft_hangouts.moduls.Message
+import dev.eledrissi.ft_hangouts.utils.showToast
 
-class ChatActivity : AppCompatActivity() {
+class ChatActivity : BaseActivity() {
     val dbHelper = DatabaseHelper(this)
 
     var contact : Contact? = null
 
+    var messages: MutableList<Message> = mutableListOf()
+
     lateinit var etMessage: EditText
-    lateinit var rvMessages: RecyclerView
+    lateinit var rvMessages: ListView
+    lateinit var btn_send_sms: ImageButton
 
     lateinit var messageAdapter: MessageAdapter
 
+    var contactId: Long = 0L
+
+    private val chatRefreshReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val incomingContactId = intent?.getLongExtra("contact_id", -1L)
+            Log.d("SMS", "incomingContactId ==> $incomingContactId");
+            if (incomingContactId == contact?.id) {
+                messageAdapter.refresh(dbHelper.getMessagesByContactId(contactId))
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_chat)
         etMessage = findViewById(R.id.et_message)
         rvMessages = findViewById(R.id.rv_messages)
-        messageAdapter = MessageAdapter(this, mutableListOf())
-//        rvMessages?.adapter = messageAdapter
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
-        checkAndRequestSmsPermissions()
+        btn_send_sms = findViewById(R.id.btn_send_sms)
 
-        val contactId = intent.getLongExtra("contact_id", -1L)
 
-        if (contactId == -1L) {
-            finish()
-            return
-        }
-
+        contactId = intent.getLongExtra("contact_id", -1L)
         contact = dbHelper.getContactById(contactId) ?: run {
             finish()
             return
+        }
+
+        if (contactId == -1L || contact == null) {
+            finish()
+            return
+        }
+        val savedMessages = dbHelper.getMessagesByContactId(contact!!.id)
+
+        supportActionBar?.title = "${contact!!.firstName} ${contact!!.lastName}"
+        supportActionBar?.subtitle = contact!!.phone
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        messageAdapter = MessageAdapter(this, savedMessages)
+        rvMessages.adapter = messageAdapter
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            )
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+
+        checkAndRequestSmsPermissions()
+
+        btn_send_sms.setOnClickListener {
+            sendSmsMessage()
         }
 
     }
@@ -85,8 +120,14 @@ class ChatActivity : AppCompatActivity() {
         }
     }
 
-    private fun sendSmsMessage(message: Message) {
-        if (message.content.isBlank()) return
+    private fun sendSmsMessage() {
+        val msg = etMessage.text.toString()
+        if (msg.isEmpty()) return
+
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
+            checkAndRequestSmsPermissions()
+            return
+        }
 
         try {
             // SmsManager
@@ -97,24 +138,31 @@ class ChatActivity : AppCompatActivity() {
                 SmsManager.getDefault()
             }
 
-            smsManager.sendTextMessage(contact!!.phone , null, message.content, null, null)
+            smsManager.sendTextMessage(
+                contact!!.phone,
+                null,
+                msg,
+                null,
+                null
+            )
 
             val currentTime = System.currentTimeMillis()
 
             //  SQLite
-            val insertedId = dbHelper.insertMessage(Message(
-                id = 0,
-                contactId = contact!!.id,
-                content = message.content,
-                timestamp = currentTime,
-                isSent = true
-            ))
+            val insertedId = dbHelper.insertMessage(
+                Message(
+                    contactId = contact!!.id,
+                    content = msg,
+                    timestamp = currentTime,
+                    isSent = true
+                )
+            )
 
             // 2. ListView
             val newMessage = Message(
                 id = insertedId,
                 contactId = contact!!.id,
-                content = message.content,
+                content = msg,
                 timestamp = currentTime,
                 isSent = true
             )
@@ -123,10 +171,25 @@ class ChatActivity : AppCompatActivity() {
 
             // clear and scroll to latest msg
             etMessage.text.clear()
-            rvMessages.smoothScrollToPosition(messageAdapter.count - 1)
 
         } catch (e: Exception) {
             showToast(this, "Failed to send SMS: ${e.message}")
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val updatedMessages = dbHelper.getMessagesByContactId(contactId)
+        messageAdapter.refresh(updatedMessages)
+        ContextCompat.registerReceiver(
+            this,
+            chatRefreshReceiver,
+            IntentFilter("dev.eledrissi.ft_hangouts.NEW_SMS"),
+            ContextCompat.RECEIVER_NOT_EXPORTED)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        unregisterReceiver(chatRefreshReceiver)
     }
 }

@@ -1,5 +1,6 @@
 package dev.eledrissi.ft_hangouts
 
+import android.view.MenuItem
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -7,7 +8,6 @@ import androidx.core.view.WindowInsetsCompat
 
 open class BaseActivity :   AppCompatActivity() {
 
-    var toolbar: androidx.appcompat.widget.Toolbar? = null
 
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)
@@ -17,7 +17,7 @@ open class BaseActivity :   AppCompatActivity() {
     private fun applyEdgeToEdgeWithPadding() {
         val mainView = findViewById<View>(R.id.main) ?: return
         val defaultPadding = (16 * resources.displayMetrics.density).toInt() // 16dp
-        toolbar = findViewById(R.id.toolbar)
+//        toolbar = findViewById(R.id.toolbar)
         ViewCompat.setOnApplyWindowInsetsListener(mainView) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
@@ -34,5 +34,17 @@ open class BaseActivity :   AppCompatActivity() {
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
+    }
+
+    override fun onContextItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> {
+                finish()
+                true
+            }
+            else -> {
+                super.onContextItemSelected(item)
+            }
+        }
     }
 }

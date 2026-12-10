@@ -4,26 +4,20 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:orientation="vertical"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity">
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
-        android:padding="0dp"
-        app:title="@string/app_name"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        />
+
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
         <ListView
             android:id="@+id/contact"
-            android:layout_width="409dp"
-            android:layout_height="729dp"
-            tools:layout_editor_absoluteX="-14dp"
-            tools:layout_editor_absoluteY="-72dp" >
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+           >
         </ListView>
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/floatingActionButton"
@@ -32,6 +26,8 @@
             android:layout_height="wrap_content"
             android:layout_margin="16dp"
             android:clickable="true"
+            android:focusable="true"
+            android:importantForAccessibility="no"
             app:srcCompat="@drawable/outline_add_2" />
     </FrameLayout>
 </LinearLayout>

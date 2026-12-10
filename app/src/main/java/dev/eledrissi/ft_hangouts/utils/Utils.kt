@@ -1,4 +1,4 @@
-package dev.eledrissi.ft_hangouts
+package dev.eledrissi.ft_hangouts.utils
 
 import android.content.Context
 import android.widget.Toast

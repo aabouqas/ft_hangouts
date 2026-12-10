@@ -25,7 +25,7 @@ class AppLifecycleTracker : Application.ActivityLifecycleCallbacks {
 
 
     override fun onActivityStarted(activity: Activity) {
-        if (startedActivities == 0 && isConfigurationChanging == false) {
+        if (startedActivities == 0 && !isConfigurationChanging) {
             val lastBackgroundTime = prefs.getLong("last_background_timestamp", 0L)
             Log.d("AppLifecycleTracker", "Last background timestamp: $lastBackgroundTime")
             if (lastBackgroundTime != 0L) {

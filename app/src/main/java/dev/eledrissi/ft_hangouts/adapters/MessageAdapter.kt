@@ -1,4 +1,4 @@
-package dev.eledrissi.ft_hangouts
+package dev.eledrissi.ft_hangouts.adapters
 
 import android.content.Context
 import android.view.LayoutInflater
@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
+import dev.eledrissi.ft_hangouts.R
 import dev.eledrissi.ft_hangouts.moduls.Message
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -62,11 +63,17 @@ class MessageAdapter(
 
         return view
     }
+    fun refresh(messages: List<Message>) {
+        this.messages.clear()
+        this.messages.addAll(messages)
+        notifyDataSetChanged()
+    }
 
     fun addMessage(message: Message) {
         messages.add(message)
         notifyDataSetChanged()
     }
+
 
     private class ViewHolder(
         val tvBody: TextView,

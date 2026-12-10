@@ -38,9 +38,17 @@
     <ImageButton
         android:focusable="false"
         android:focusableInTouchMode="false"
-        android:id="@+id/btn_menu"
+        android:id="@+id/btn_msg"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:src="@drawable/baseline_more_vert" />
+        android:src="@drawable/outline_chat_bubble" />
+    <ImageButton
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:id="@+id/btn_call"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/outline_call" />
 </LinearLayout>
