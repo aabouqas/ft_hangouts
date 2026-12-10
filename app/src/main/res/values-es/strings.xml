@@ -1,3 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">ft_hangouts</string>
+    <string name="contact_hint">Nombre del contacto</string>
+    <string name="phone_hint">+212612345678</string>
+    <string name="first_name">Nombre</string>
+    <string name="last_name">Apellido</string>
+    <string name="phone">Teléfono</string>
+    <string name="email">Correo electrónico</string>
+    <string name="address">Dirección</string>
+    <string name="save">Guardar</string>
+    <string name="create_contact">Crear contacto</string>
+    <string name="type_a_message">Escribe un mensaje…</string>
+    <string name="send_sms">Enviar SMS</string>
+    <string name="message">Mensaje</string>
+    <string name="call">Llamar</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Eliminar</string>
+    <string name="header_color">Color de encabezado</string>
+    <string name="language">Idioma</string>
+    <string name="applay">Aplicar</string>
+    <string name="cancel">Cancelar</string>
 </resources>

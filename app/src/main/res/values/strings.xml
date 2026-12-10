@@ -15,4 +15,8 @@
     <string name="call">Call</string>
     <string name="edit">Edit</string>
     <string name="delete">Delete</string>
+    <string name="header_color">Header color</string>
+    <string name="language">Language</string>
+    <string name="applay">Applay</string>
+    <string name="cancel">Cancel</string>
 </resources>
