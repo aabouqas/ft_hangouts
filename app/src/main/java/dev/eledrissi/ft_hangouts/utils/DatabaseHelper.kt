@@ -155,7 +155,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         return db.insert(TABLE_MESSAGES, null, values)
     }
 
-    fun getMessagesByContactId(contactId: Long): List<Message> {
+    fun getMessagesByContactId(contactId: Long): MutableList<Message> {
         val messages = mutableListOf<Message>()
         val db = readableDatabase
         val cursor = db.query(
