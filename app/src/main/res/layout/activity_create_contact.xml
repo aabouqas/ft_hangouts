@@ -1,84 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="12dp"
-    android:divider="@drawable/divider_space"
-    android:showDividers="middle"
-    android:orientation="vertical"
     tools:context=".CreateContactActivity">
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_height="wrap_content"
+    <LinearLayout
+        android:divider="@drawable/divider_space"
+        android:showDividers="middle"
+        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:id="@+id/til_first_name">
-        <com.google.android.material.textfield.TextInputEditText
-            android:paddingHorizontal="16dp"
-            android:id="@+id/first_name"
-            android:hint="@string/first_name"
-            android:inputType="textPersonName"
+        android:layout_height="match_parent">
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_height="wrap_content"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:id="@+id/til_first_name">
+            <com.google.android.material.textfield.TextInputEditText
+                android:paddingHorizontal="16dp"
+                android:id="@+id/first_name"
+                android:hint="@string/first_name"
+                android:inputType="textPersonName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
 
-    </com.google.android.material.textfield.TextInputLayout>
+        </com.google.android.material.textfield.TextInputLayout>
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_height="wrap_content"
-        android:layout_width="match_parent"
-        android:id="@+id/til_last_name">
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/last_name"
-            android:paddingHorizontal="16dp"
-            android:hint="@string/last_name"
-            app:boxBackgroundMode="none"
-            android:inputType="textPersonName"
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_height="wrap_content"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-    </com.google.android.material.textfield.TextInputLayout>
+            android:id="@+id/til_last_name">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/last_name"
+                android:paddingHorizontal="16dp"
+                android:hint="@string/last_name"
+                app:boxBackgroundMode="none"
+                android:inputType="textPersonName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+        </com.google.android.material.textfield.TextInputLayout>
 
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_height="wrap_content"
-        android:layout_width="match_parent"
-        android:id="@+id/til_phone">
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/phone"
-            android:paddingHorizontal="16dp"
-            android:hint="@string/phone"
-            android:inputType="phone"
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_height="wrap_content"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:id="@+id/til_phone">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/phone"
+                android:paddingHorizontal="16dp"
+                android:hint="@string/phone"
+                android:inputType="phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
 
 
-    </com.google.android.material.textfield.TextInputLayout>
+        </com.google.android.material.textfield.TextInputLayout>
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_height="wrap_content"
-        android:layout_width="match_parent"
-        android:id="@+id/til_email">
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/email"
-            android:paddingHorizontal="16dp"
-            android:hint="@string/email"
-            android:inputType="textEmailAddress"
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_height="wrap_content"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-    </com.google.android.material.textfield.TextInputLayout>
+            android:id="@+id/til_email">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/email"
+                android:paddingHorizontal="16dp"
+                android:hint="@string/email"
+                android:inputType="textEmailAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+        </com.google.android.material.textfield.TextInputLayout>
 
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_height="wrap_content"
-        android:layout_width="match_parent"
-        android:id="@+id/til_address">
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/address"
-            android:paddingHorizontal="16dp"
-            android:hint="@string/address"
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_height="wrap_content"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:id="@+id/til_address">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/address"
+                android:paddingHorizontal="16dp"
+                android:hint="@string/address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
 
-    </com.google.android.material.textfield.TextInputLayout>
-</LinearLayout>
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</ScrollView>

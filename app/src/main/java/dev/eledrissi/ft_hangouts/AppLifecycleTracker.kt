@@ -8,6 +8,7 @@ import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -31,10 +32,10 @@ class AppLifecycleTracker : Application.ActivityLifecycleCallbacks {
             if (lastBackgroundTime != 0L) {
                 val formatter = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
                 val formattedDate = formatter.format(Date(lastBackgroundTime))
-
+                val msg = activity.getString(R.string.last_background, formattedDate)
                 Toast.makeText(
                     activity,
-                    "Last background: $formattedDate",
+                    msg,
                     Toast.LENGTH_SHORT
                 ).show()
             }

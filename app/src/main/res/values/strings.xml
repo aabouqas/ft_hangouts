@@ -19,4 +19,5 @@
     <string name="language">Language</string>
     <string name="applay">Applay</string>
     <string name="cancel">Cancel</string>
+    <string name="last_background">Last background: %1$s</string>
 </resources>
