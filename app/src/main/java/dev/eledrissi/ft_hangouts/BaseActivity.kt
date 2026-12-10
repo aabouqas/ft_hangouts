@@ -1,11 +1,15 @@
 package dev.eledrissi.ft_hangouts
 
 import android.content.Context
+import android.graphics.drawable.ColorDrawable
 import android.view.MenuItem
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.drawable.toDrawable
+import androidx.core.graphics.toColor
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import dev.eledrissi.ft_hangouts.utils.ColorHelper
 import dev.eledrissi.ft_hangouts.utils.LocaleHelper
 
 open class BaseActivity :   AppCompatActivity() {
@@ -51,5 +55,11 @@ open class BaseActivity :   AppCompatActivity() {
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(LocaleHelper.applySavedLocale(newBase))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val savedColor = ColorHelper.getCurrentHomeColor(this)
+        supportActionBar?.setBackgroundDrawable(savedColor.toDrawable())
     }
 }

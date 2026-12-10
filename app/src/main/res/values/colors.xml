@@ -6,4 +6,8 @@
     <color name="purple">#800080</color>
     <color name="darkPurple">#41257B</color>
     <color name="transparent">#00000000</color>
+    <color name="cream_yellow">#fefae0</color>
+    <color name="amber_yellow">#e09f3e</color>
+    <color name="soft_blue">#457b9d</color>
+    <color name="sage_green">#52796f</color>
 </resources>

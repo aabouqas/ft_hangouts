@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.util.Log
 import android.view.Menu
@@ -20,6 +22,8 @@ import dev.eledrissi.ft_hangouts.utils.ContactActions
 import kotlin.jvm.java
 import androidx.core.content.edit
 import dev.eledrissi.ft_hangouts.utils.LocaleHelper
+import androidx.core.graphics.drawable.toDrawable
+import dev.eledrissi.ft_hangouts.utils.ColorHelper
 
 class MainActivity : BaseActivity() {
     private val dbHelper = DatabaseHelper(this)
@@ -96,32 +100,54 @@ class MainActivity : BaseActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.header_color -> {
+                val colors = mapOf<String, Int>(
+                    "Cream yellow" to ContextCompat.getColor(this, R.color.cream_yellow),
+                    "Amber yellow" to ContextCompat.getColor(this, R.color.amber_yellow),
+                    "Soft blue" to ContextCompat.getColor(this, R.color.soft_blue),
+                    "Sage green" to ContextCompat.getColor(this, R.color.sage_green),
+                )
+                var selectedColor: Int = sharedPrefs.getInt("header_color_index", 0)
+                AlertDialog.Builder(this)
+                    .setTitle(R.string.header_color)
+                    .setSingleChoiceItems(colors.keys.toTypedArray(), selectedColor, {dialog, which ->
+                        selectedColor = which
+                    })
+                    .setPositiveButton(R.string.applay) {dialog, which ->
+                        val chosenColor = colors.values.toTypedArray()[selectedColor]
+                        sharedPrefs.edit {
+                            putInt("header_color", chosenColor)
+                            putInt("header_color_index", selectedColor)
+                        }
+                        supportActionBar?.setBackgroundDrawable(chosenColor.toDrawable())
+                        dialog.dismiss()
+                    }
+                    .setNegativeButton(R.string.cancel) {dialog, which ->
+                        dialog.dismiss()
+                    }
+                    .show()
                 true
             }
             R.id.language -> {
                 val languages = arrayOf("English", "Español")
                 var selectedIndex: Int = if (LocaleHelper.getSavedLanguage(this) == "en") 0 else 1
-                val dialog =  AlertDialog.Builder(this)
-                dialog.setTitle(R.string.language)
-                dialog.setSingleChoiceItems(languages, selectedIndex, { dialog, which ->
+                AlertDialog.Builder(this)
+                .setTitle(R.string.language)
+                .setSingleChoiceItems(languages, selectedIndex, { dialog, which ->
                     selectedIndex = which
                 })
-                dialog.setPositiveButton(R.string.applay) { dialog, which ->
+                .setPositiveButton(R.string.applay) { dialog, which ->
                     sharedPrefs.edit { putInt("language", selectedIndex) }
                     LocaleHelper.setLocale(applicationContext, languages[selectedIndex].take(2).lowercase())
-                    invalidateOptionsMenu()
+                    dialog.dismiss()
+                    recreate()
+                }
+                .setNegativeButton(R.string.cancel) { dialog, which ->
                     dialog.dismiss()
                 }
-                dialog.setNegativeButton(R.string.cancel) { dialog, which ->
-                    dialog.dismiss()
-                }
-                dialog.show()
+                .show()
                 true
             }
             else -> super.onOptionsItemSelected(item)
         }
-    }
-    override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
-        return super.onPrepareOptionsMenu(menu)
     }
 }
