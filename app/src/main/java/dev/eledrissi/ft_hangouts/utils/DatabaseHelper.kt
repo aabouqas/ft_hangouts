@@ -1,4 +1,4 @@
-package com.example.fthangouts
+package dev.eledrissi.ft_hangouts.utils
 
 import android.content.ContentValues
 import android.content.Context
@@ -12,7 +12,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     companion object {
         const val DATABASE_NAME = "ft_hangouts.db"
-        const val DATABASE_VERSION = 3
+        const val DATABASE_VERSION = 4
 
         // Contacts Table
         const val TABLE_CONTACTS = "contacts"
@@ -33,6 +33,8 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
         const val COL_CONTACT_CREATED_AT = "created_at"
         const val COL_CONTACT_UPDATED_AT = "updated_at"
+
+        const val COL_CONTACT_AVATAR = "avatar_path"
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -46,7 +48,8 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
                 $COL_CONTACT_EMAIL TEXT,
                 $COL_CONTACT_ADDRESS TEXT,
                 $COL_CONTACT_CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                $COL_CONTACT_UPDATED_AT TIMESTAMP DEFAULT NULL
+                $COL_CONTACT_UPDATED_AT TIMESTAMP DEFAULT NULL,
+                $COL_CONTACT_AVATAR TEXT DEFAULT NULL
             )
         """.trimIndent()
 
@@ -73,20 +76,23 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         // Drop older tables if version changes and recreate them
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_MESSAGES")
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_CONTACTS")
-        onCreate(db)
+//        db.execSQL("DROP TABLE IF EXISTS $TABLE_MESSAGES")
+//        db.execSQL("DROP TABLE IF EXISTS $TABLE_CONTACTS")
+        if (oldVersion < 4) {
+            db.execSQL("ALTER TABLE $TABLE_CONTACTS ADD COLUMN $COL_CONTACT_AVATAR TEXT DEFAULT NULL")
+        }
     }
 
     // Insert a new contact
-    fun insertContact(Contact: Contact): Long {
+    fun insertContact(contact: Contact): Long {
         val db = writableDatabase
         val values = ContentValues().apply {
-            put(COL_CONTACT_FIRST_NAME, Contact.firstName)
-            put(COL_CONTACT_LAST_NAME, Contact.lastName)
-            put(COL_CONTACT_PHONE, Contact.phone)
-            put(COL_CONTACT_EMAIL, Contact.email)
-            put(COL_CONTACT_ADDRESS, Contact.address)
+            put(COL_CONTACT_FIRST_NAME, contact.firstName)
+            put(COL_CONTACT_LAST_NAME, contact.lastName)
+            put(COL_CONTACT_PHONE, contact.phone)
+            put(COL_CONTACT_EMAIL, contact.email)
+            put(COL_CONTACT_ADDRESS, contact.address)
+            put(COL_CONTACT_AVATAR, contact.avatarPath)
         }
         return db.insert(TABLE_CONTACTS, null, values)
     }
@@ -100,6 +106,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
             put(COL_CONTACT_PHONE, contact.phone)
             put(COL_CONTACT_EMAIL, contact.email)
             put(COL_CONTACT_ADDRESS, contact.address)
+            put(COL_CONTACT_AVATAR, contact.avatarPath)
         }
         return db.update(TABLE_CONTACTS, values, "$COL_CONTACT_ID = ?", arrayOf(contact.id.toString()))
     }
@@ -127,7 +134,18 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
             val phone = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_PHONE))
             val email = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_EMAIL))
             val address = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_ADDRESS))
-            contacts.add(Contact(id, firstName, lastName, phone, email, address))
+            val avatarPath = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_AVATAR))
+            contacts.add (
+                Contact(
+                    id,
+                    firstName,
+                    lastName,
+                    phone,
+                    email,
+                    address,
+                    avatarPath
+                )
+            )
         }
         cursor.close()
         return contacts
@@ -146,8 +164,9 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         val phone = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_PHONE))
         val email = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_EMAIL))
         val address = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_ADDRESS))
+        val avatarPath = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_AVATAR))
         cursor.close()
-        return Contact(id, firstName, lastName, phone, email, address)
+        return Contact(id, firstName, lastName, phone, email, address, avatarPath)
     }
 
     fun getContactByPhoneNumber(phoneNumber: String): Contact? {
@@ -163,9 +182,10 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         val phone = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_PHONE))
         val email = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_EMAIL))
         val address = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_ADDRESS))
+        val avatarPath = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONTACT_AVATAR))
         val id = cursor.getLong(cursor.getColumnIndexOrThrow(COL_CONTACT_ID))
         cursor.close()
-        return Contact(id, firstName, lastName, phone, email, address)
+        return Contact(id, firstName, lastName, phone, email, address, avatarPath)
     }
 
     // MSG CRUD

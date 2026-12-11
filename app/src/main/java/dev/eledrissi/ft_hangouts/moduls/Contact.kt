@@ -6,5 +6,6 @@ data class Contact(
     val lastName: String? = null,
     val phone: String,
     val email: String? = null,
-    val address: String? = null
+    val address: String? = null,
+    val avatarPath: String? = null
 )
