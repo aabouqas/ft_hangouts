@@ -1,7 +1,10 @@
 package dev.eledrissi.ft_hangouts
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.graphics.drawable.ColorDrawable
+import android.os.Bundle
+import android.os.PersistableBundle
 import android.view.MenuItem
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
@@ -61,5 +64,18 @@ open class BaseActivity :   AppCompatActivity() {
         super.onResume()
         val savedColor = ColorHelper.getCurrentHomeColor(this)
         supportActionBar?.setBackgroundDrawable(savedColor.toDrawable())
+        window.statusBarColor = savedColor
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        val sharedPrefs: SharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE)
+        val themeRes = when (sharedPrefs.getInt("header_color_index", 0)) {
+            0 -> R.style.ThemeOverlay_FtHangouts_Amber
+            1 -> R.style.ThemeOverlay_FtHangouts_SoftBlue
+            2 -> R.style.ThemeOverlay_FtHangouts_SageGreen
+            else -> R.style.ThemeOverlay_FtHangouts_Amber
+        }
+        theme.applyStyle(themeRes, true)
+        super.onCreate(savedInstanceState)
     }
 }

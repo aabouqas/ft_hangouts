@@ -3,5 +3,36 @@
     <style name="Base.Theme.Ft_hangouts" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <!-- Dark Mode: Amber Yellow Theme Overlay -->
+    </style>
+    <style name="ThemeOverlay.FtHangouts.Amber" parent="">
+        <item name="colorPrimary">#F2B85C</item>
+        <item name="colorOnPrimary">#3D2600</item>
+        <item name="colorPrimaryContainer">#5C3D00</item>
+        <item name="colorOnPrimaryContainer">#FCE8C3</item>
+        <item name="colorSecondaryContainer">#5C3D00</item>
+    </style>
+
+    <!-- Dark Mode: Soft Blue Theme Overlay -->
+    <style name="ThemeOverlay.FtHangouts.SoftBlue" parent="">
+        <item name="colorPrimary">#8ECAE6</item>
+        <item name="colorOnPrimary">#00344C</item>
+        <item name="colorPrimaryContainer">#004C6D</item>
+        <item name="colorOnPrimaryContainer">#D3E5F2</item>
+        <item name="colorSecondaryContainer">#004C6D</item>
+    </style>
+
+    <!-- Dark Mode: Sage Green Theme Overlay -->
+    <style name="ThemeOverlay.FtHangouts.SageGreen" parent="">
+        <item name="colorPrimary">#84A98C</item>
+        <item name="colorOnPrimary">#0D201B</item>
+        <item name="colorPrimaryContainer">#25443C</item>
+        <item name="colorOnPrimaryContainer">#D5E6E1</item>
+        <item name="colorSecondaryContainer">#25443C</item>
+    </style>
+
+    <style name="CircleImageView">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
 </resources>

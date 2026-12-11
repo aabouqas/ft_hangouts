@@ -12,7 +12,19 @@
         android:showDividers="middle"
         android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content">
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ibAvatar"
+            android:layout_width="128dp"
+            android:layout_height="128dp"
+            android:layout_gravity="center"
+            app:shapeAppearance="@style/CircleImageView"
+            app:strokeColor="?attr/colorPrimary"
+            app:strokeWidth="6dp"
+            android:background="@drawable/circle_shape"
+            android:src="@drawable/default_avatar"
+            android:scaleType="centerCrop"
+            android:clipToOutline="true" />
         <com.google.android.material.textfield.TextInputLayout
             android:layout_height="wrap_content"
             android:layout_width="match_parent"

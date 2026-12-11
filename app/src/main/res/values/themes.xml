@@ -3,7 +3,43 @@
     <style name="Base.Theme.Ft_hangouts" parent="Theme.Material3.DayNight">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/soft_blue</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="android:statusBarColor">@color/soft_blue</item>
     </style>
 
     <style name="Theme.Ft_hangouts" parent="Base.Theme.Ft_hangouts" />
+
+    <!-- Amber Yellow Theme Overlay -->
+    <style name="ThemeOverlay.FtHangouts.Amber" parent="">
+        <item name="colorPrimary">@color/amber_yellow</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">#FCE8C3</item>
+        <item name="colorOnPrimaryContainer">#3D2600</item>
+        <item name="colorSecondaryContainer">#FCE8C3</item>
+    </style>
+
+    <!-- Soft Blue Theme Overlay -->
+    <style name="ThemeOverlay.FtHangouts.SoftBlue" parent="">
+        <item name="colorPrimary">@color/soft_blue</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">#D3E5F2</item>
+        <item name="colorOnPrimaryContainer">#001E2E</item>
+        <item name="colorSecondaryContainer">#D3E5F2</item>
+    </style>
+
+    <!-- Sage Green Theme Overlay -->
+    <style name="ThemeOverlay.FtHangouts.SageGreen" parent="">
+        <item name="colorPrimary">@color/sage_green</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">#D5E6E1</item>
+        <item name="colorOnPrimaryContainer">#0D201B</item>
+        <item name="colorSecondaryContainer">#D5E6E1</item>
+    </style>
+
+
+    <style name="CircleImageView">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
 </resources>

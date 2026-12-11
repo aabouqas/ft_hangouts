@@ -27,6 +27,8 @@ import kotlin.jvm.java
 import androidx.core.content.edit
 import dev.eledrissi.ft_hangouts.utils.LocaleHelper
 import androidx.core.graphics.drawable.toDrawable
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import dev.eledrissi.ft_hangouts.utils.ColorHelper
 
 class MainActivity : BaseActivity() {
@@ -34,7 +36,7 @@ class MainActivity : BaseActivity() {
     private var contactsList: MutableList<Contact> = mutableListOf()
     private lateinit var adapter: ContactAdapter
 
-    private var fab: FloatingActionButton? = null
+    private var fab: ExtendedFloatingActionButton? = null
     private lateinit var sharedPrefs : SharedPreferences
 
     private val refreshReceiver = object : BroadcastReceiver() {
@@ -59,8 +61,11 @@ class MainActivity : BaseActivity() {
             startActivity(intent)
         }
 
+
+
         supportActionBar?.title = getString(R.string.app_name)
         supportActionBar?.setDisplayShowHomeEnabled(true)
+
 
         contactsList = dbHelper.getAllContactsList().toMutableList()
         adapter = ContactAdapter(
@@ -128,13 +133,12 @@ class MainActivity : BaseActivity() {
         return when (item.itemId) {
             R.id.header_color -> {
                 val colors = mapOf<String, Int>(
-                    "Cream yellow" to ContextCompat.getColor(this, R.color.cream_yellow),
                     "Amber yellow" to ContextCompat.getColor(this, R.color.amber_yellow),
                     "Soft blue" to ContextCompat.getColor(this, R.color.soft_blue),
                     "Sage green" to ContextCompat.getColor(this, R.color.sage_green),
                 )
                 var selectedColor: Int = sharedPrefs.getInt("header_color_index", 0)
-                AlertDialog.Builder(this)
+                MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.header_color)
                     .setSingleChoiceItems(colors.keys.toTypedArray(), selectedColor, {dialog, which ->
                         selectedColor = which
@@ -145,8 +149,8 @@ class MainActivity : BaseActivity() {
                             putInt("header_color", chosenColor)
                             putInt("header_color_index", selectedColor)
                         }
-                        supportActionBar?.setBackgroundDrawable(chosenColor.toDrawable())
                         dialog.dismiss()
+                        recreate()
                     }
                     .setNegativeButton(R.string.cancel) {dialog, which ->
                         dialog.dismiss()
@@ -157,7 +161,7 @@ class MainActivity : BaseActivity() {
             R.id.language -> {
                 val languages = arrayOf("English", "Español")
                 var selectedIndex: Int = if (LocaleHelper.getSavedLanguage(this) == "en") 0 else 1
-                AlertDialog.Builder(this)
+                MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.language)
                 .setSingleChoiceItems(languages, selectedIndex, { dialog, which ->
                     selectedIndex = which

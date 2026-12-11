@@ -6,7 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.net.toUri
+import com.google.android.material.imageview.ShapeableImageView
 import dev.eledrissi.ft_hangouts.R
 import dev.eledrissi.ft_hangouts.moduls.Contact
 
@@ -18,16 +21,18 @@ class ContactAdapter(context: Context, contacts: List<Contact>, private val onMe
         val phone = view.findViewById<TextView>(R.id.contact_phone)
         val btnCall = view.findViewById<ImageButton>(R.id.btn_call)
         val btnMsg = view.findViewById<ImageButton>(R.id.btn_msg)
+        val ivAvatar =  view.findViewById<ShapeableImageView>(R.id.ivAvatar)
 
         val contact = getItem(position) ?: return view
 
         firstName.text = contact.firstName
         phone.text = contact.phone
 
+        if (contact.avatarPath != null)
+            ivAvatar.setImageURI(contact.avatarPath.toUri())
+
         btnCall.setOnClickListener { anchorView ->
             onCallClicked(contact)
-//            val intent = Intent(Intent.ACTION_CALL, "tel:${contact.phone}".toUri())
-//            context.startActivity(intent)
         }
         btnMsg.setOnClickListener { anchorView ->
             onMessageClicked(contact)

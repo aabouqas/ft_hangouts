@@ -1,6 +1,7 @@
 package dev.eledrissi.ft_hangouts
 
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
@@ -8,12 +9,19 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.EditText
+import android.widget.ImageButton
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.net.toUri
 import dev.eledrissi.ft_hangouts.utils.DatabaseHelper
 import dev.eledrissi.ft_hangouts.moduls.Contact
 import dev.eledrissi.ft_hangouts.utils.showToast
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.textfield.TextInputLayout
+import java.io.File
+import java.io.FileOutputStream
 
 class CreateContactActivity : BaseActivity() {
     val dbHelper = DatabaseHelper(this)
@@ -24,6 +32,7 @@ class CreateContactActivity : BaseActivity() {
     var phoneNumber: EditText? = null
     var email: EditText? = null
     var address: EditText? = null
+    var ibAvatar: ShapeableImageView? = null
 
     var isEditing: Boolean = false
 
@@ -31,6 +40,36 @@ class CreateContactActivity : BaseActivity() {
 
     var isNewContact = true
 
+    private var selectedAvatarPath: String? = null
+
+
+    private val pickImageLauncher = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        uri?.let {
+            val savedPath = saveImageToInternalStorage(it)
+            if (savedPath != null) {
+                selectedAvatarPath = savedPath
+                ibAvatar?.setImageURI(savedPath.toUri())
+            }
+        }
+    }
+
+    private fun saveImageToInternalStorage(uri: Uri): String? {
+        return try {
+            val fileName = "avatar_${System.currentTimeMillis()}.jpg"
+            val file = File(filesDir, fileName)
+            contentResolver.openInputStream(uri)?.use { input ->
+                FileOutputStream(file).use { output ->
+                    input.copyTo(output)
+                }
+            }
+            file.absolutePath
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +79,7 @@ class CreateContactActivity : BaseActivity() {
         phoneNumber = findViewById(R.id.phone)
         email = findViewById(R.id.email)
         address = findViewById(R.id.address)
+        ibAvatar = findViewById(R.id.ibAvatar)
 
 //        setSupportActionBar(toolbar)
 
@@ -48,11 +88,16 @@ class CreateContactActivity : BaseActivity() {
             setDisplayShowHomeEnabled(true)
         }
 
+        ibAvatar?.setOnClickListener { view ->
+            pickImageLauncher.launch("image/*")
+        }
+
 
         val intent = intent
         contactId = intent.getLongExtra("contact_id", -1L)
         isNewContact = contactId == -1L
         val isEditMode = contactId != -1L
+
 
         if (contactId == -1L) {
             setFieldReadOnly(false)
@@ -75,6 +120,7 @@ class CreateContactActivity : BaseActivity() {
             email?.setText(contact!!.email)
             address?.setText(contact!!.address)
             supportActionBar?.title = "Edit Contact"
+            ibAvatar?.setImageURI(contact!!.avatarPath?.toUri())
         }
     }
 
@@ -112,7 +158,8 @@ class CreateContactActivity : BaseActivity() {
                 lastName = lastNameText,
                 phone = phoneNumberText,
                 email = emailText,
-                address = addressText
+                address = addressText,
+                avatarPath = selectedAvatarPath
             )
             if (isEditing && contactId != -1L) {
                 contact = contact!!.copy(id = contactId)
@@ -186,6 +233,7 @@ class CreateContactActivity : BaseActivity() {
             editText?.isClickable = !readOnly
             editText?.isLongClickable = !readOnly
         }
+        ibAvatar?.isClickable = !readOnly
     }
 
     fun hideKeyboard() {
