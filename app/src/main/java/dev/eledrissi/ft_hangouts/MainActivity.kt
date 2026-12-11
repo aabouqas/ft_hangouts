@@ -32,7 +32,6 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 import dev.eledrissi.ft_hangouts.utils.ColorHelper
 
 class MainActivity : BaseActivity() {
-    private val dbHelper = DatabaseHelper(this)
     private var contactsList: MutableList<Contact> = mutableListOf()
     private lateinit var adapter: ContactAdapter
 

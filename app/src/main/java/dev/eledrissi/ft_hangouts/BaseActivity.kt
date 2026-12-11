@@ -13,10 +13,12 @@ import androidx.core.graphics.toColor
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import dev.eledrissi.ft_hangouts.utils.ColorHelper
+import dev.eledrissi.ft_hangouts.utils.DatabaseHelper
 import dev.eledrissi.ft_hangouts.utils.LocaleHelper
 
-open class BaseActivity :   AppCompatActivity() {
+open class BaseActivity : AppCompatActivity() {
 
+    protected val dbHelper = DatabaseHelper(this)
 
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)

@@ -26,11 +26,8 @@ import dev.eledrissi.ft_hangouts.moduls.Message
 import dev.eledrissi.ft_hangouts.utils.showToast
 
 class ChatActivity : BaseActivity() {
-    val dbHelper = DatabaseHelper(this)
 
     var contact : Contact? = null
-
-    var messages: MutableList<Message> = mutableListOf()
 
     lateinit var etMessage: EditText
     lateinit var rvMessages: ListView

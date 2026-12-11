@@ -24,7 +24,6 @@ import java.io.File
 import java.io.FileOutputStream
 
 class CreateContactActivity : BaseActivity() {
-    val dbHelper = DatabaseHelper(this)
      var contact: Contact? = null
     // Edit texts
     var firstName: EditText? = null
