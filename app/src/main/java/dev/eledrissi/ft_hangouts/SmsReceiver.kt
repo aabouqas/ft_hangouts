@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
 import android.util.Log
-import com.example.fthangouts.DatabaseHelper
+import dev.eledrissi.ft_hangouts.utils.DatabaseHelper
 import dev.eledrissi.ft_hangouts.moduls.Contact
 import dev.eledrissi.ft_hangouts.moduls.Message
 

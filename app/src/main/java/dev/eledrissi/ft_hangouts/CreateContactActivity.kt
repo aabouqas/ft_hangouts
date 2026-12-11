@@ -1,21 +1,16 @@
 package dev.eledrissi.ft_hangouts
 
-import android.content.Context
 import android.graphics.Color
-import android.graphics.ColorFilter
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
-import android.widget.Button
 import android.widget.EditText
-import com.example.fthangouts.DatabaseHelper
+import dev.eledrissi.ft_hangouts.utils.DatabaseHelper
 import dev.eledrissi.ft_hangouts.moduls.Contact
 import dev.eledrissi.ft_hangouts.utils.showToast
-import android.view.inputmethod.InputMethodManager
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.textfield.TextInputLayout

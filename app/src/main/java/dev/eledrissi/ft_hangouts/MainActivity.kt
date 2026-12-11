@@ -18,7 +18,7 @@ import android.widget.ListView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.example.fthangouts.DatabaseHelper
+import dev.eledrissi.ft_hangouts.utils.DatabaseHelper
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import dev.eledrissi.ft_hangouts.adapters.ContactAdapter
 import dev.eledrissi.ft_hangouts.moduls.Contact

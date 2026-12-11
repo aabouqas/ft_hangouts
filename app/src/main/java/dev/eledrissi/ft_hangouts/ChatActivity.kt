@@ -19,9 +19,9 @@ import android.widget.ImageButton
 import android.widget.ListView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import com.example.fthangouts.DatabaseHelper
 import dev.eledrissi.ft_hangouts.adapters.MessageAdapter
 import dev.eledrissi.ft_hangouts.moduls.Contact
+import dev.eledrissi.ft_hangouts.utils.DatabaseHelper
 import dev.eledrissi.ft_hangouts.moduls.Message
 import dev.eledrissi.ft_hangouts.utils.showToast
 
