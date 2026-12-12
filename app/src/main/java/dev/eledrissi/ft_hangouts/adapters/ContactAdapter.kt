@@ -14,7 +14,10 @@ import dev.eledrissi.ft_hangouts.R
 import dev.eledrissi.ft_hangouts.moduls.Contact
 
 
-class ContactAdapter(context: Context, contacts: List<Contact>, private val onMessageClicked: (contact: Contact) -> Unit, val onCallClicked: (contact: Contact) -> Unit) : ArrayAdapter<Contact>(context, 0, contacts) {
+class ContactAdapter(
+    context: Context,
+    contacts: List<Contact>,
+    private val onMessageClicked: (contact: Contact) -> Unit, val onCallClicked: (contact: Contact) -> Unit) : ArrayAdapter<Contact>(context, 0, contacts) {
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView ?: LayoutInflater.from(context).inflate(R.layout.item_contact, parent, false)
         val firstName = view.findViewById<TextView>(R.id.contact_name)
