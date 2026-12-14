@@ -1,6 +1,8 @@
 package dev.eledrissi.ft_hangouts.adapters
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +10,7 @@ import android.widget.ArrayAdapter
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import com.google.android.material.imageview.ShapeableImageView
 import dev.eledrissi.ft_hangouts.R
@@ -33,8 +36,12 @@ class ContactAdapter(
         firstName.text = contact.firstName
         phone.text = contact.phone
 
-        if (contact.avatarPath != null)
+        if (!contact.avatarPath.isNullOrEmpty()) {
+            ivAvatar.setImageURI(null)
             ivAvatar.setImageURI(contact.avatarPath.toUri())
+        } else {
+            ivAvatar.setImageResource(R.drawable.default_avatar)
+        }
 
         btnCall.setOnClickListener { anchorView ->
             onCallClicked(contact)
@@ -42,6 +49,12 @@ class ContactAdapter(
         btnMsg.setOnClickListener { anchorView ->
             onMessageClicked(contact)
         }
+
+        val hasValidPhone = contact.phone.trim().isNotEmpty() && contact.phone.none { it.isLetter() }
+        btnCall.isEnabled = hasValidPhone
+        btnCall.alpha = if (hasValidPhone) 1.0f else 0.4f
+
+
         return view
     }
 

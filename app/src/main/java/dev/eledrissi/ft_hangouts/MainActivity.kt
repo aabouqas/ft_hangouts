@@ -135,6 +135,9 @@ class MainActivity : BaseActivity() {
         ) {
             val callIntent = Intent(Intent.ACTION_CALL, "tel:$phoneNumber".toUri())
             startActivity(callIntent)
+        } else if (ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE)
+            == PackageManager.PERMISSION_DENIED) {
+            Toast.makeText(this, "Permission denied, Please allow it from settings.", Toast.LENGTH_SHORT).show()
         } else {
             val REQUEST_CALL_PERMISSION = 100
             ActivityCompat.requestPermissions(
