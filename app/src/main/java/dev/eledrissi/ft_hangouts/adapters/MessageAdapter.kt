@@ -16,7 +16,6 @@ class MessageAdapter(
     private val context: Context,
     private val messages: MutableList<Message>
 ) : BaseAdapter() {
-
     private val VIEW_TYPE_SENT = 0
     private val VIEW_TYPE_RECEIVED = 1
 

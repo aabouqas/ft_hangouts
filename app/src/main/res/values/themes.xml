@@ -17,6 +17,7 @@
         <item name="colorPrimaryContainer">#FCE8C3</item>
         <item name="colorOnPrimaryContainer">#3D2600</item>
         <item name="colorSecondaryContainer">#FCE8C3</item>
+        <item name="colorSecondary">#F2B85C</item>
     </style>
 
     <!-- Soft Blue Theme Overlay -->
@@ -26,6 +27,7 @@
         <item name="colorPrimaryContainer">#D3E5F2</item>
         <item name="colorOnPrimaryContainer">#001E2E</item>
         <item name="colorSecondaryContainer">#D3E5F2</item>
+        <item name="colorSecondary">#8ECAE6</item>
     </style>
 
     <!-- Sage Green Theme Overlay -->
@@ -35,6 +37,7 @@
         <item name="colorPrimaryContainer">#D5E6E1</item>
         <item name="colorOnPrimaryContainer">#0D201B</item>
         <item name="colorSecondaryContainer">#D5E6E1</item>
+        <item name="colorSecondary">#84A98C</item>
     </style>
 
 

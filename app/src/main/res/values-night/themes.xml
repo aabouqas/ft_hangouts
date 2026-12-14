@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.Ft_hangouts" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.Ft_hangouts" parent="Theme.Material3.DayNight">
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
         <!-- Dark Mode: Amber Yellow Theme Overlay -->
@@ -11,6 +11,7 @@
         <item name="colorPrimaryContainer">#5C3D00</item>
         <item name="colorOnPrimaryContainer">#FCE8C3</item>
         <item name="colorSecondaryContainer">#5C3D00</item>
+        <item name="colorSecondary">#F2B85C</item>
     </style>
 
     <!-- Dark Mode: Soft Blue Theme Overlay -->
@@ -20,6 +21,7 @@
         <item name="colorPrimaryContainer">#004C6D</item>
         <item name="colorOnPrimaryContainer">#D3E5F2</item>
         <item name="colorSecondaryContainer">#004C6D</item>
+        <item name="colorSecondary">#8ECAE6</item>
     </style>
 
     <!-- Dark Mode: Sage Green Theme Overlay -->
@@ -29,6 +31,7 @@
         <item name="colorPrimaryContainer">#25443C</item>
         <item name="colorOnPrimaryContainer">#D5E6E1</item>
         <item name="colorSecondaryContainer">#25443C</item>
+        <item name="colorSecondary">#84A98C</item>
     </style>
 
     <style name="CircleImageView">

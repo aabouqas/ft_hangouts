@@ -176,7 +176,6 @@ class CreateContactActivity : BaseActivity() {
         return when (item.itemId) {
             R.id.action_save -> {
                 // Execute your save logic here
-                Log.d("contact", "SAVINE CONTACT ${isEditing}")
                 val success = saveContact()
                 if (success) {
                     if (isNewContact)
@@ -221,6 +220,11 @@ class CreateContactActivity : BaseActivity() {
             redTitle.setSpan(ForegroundColorSpan(Color.RED), 0, redTitle.length, 0)
             item.title = redTitle
         }
+        val editItem = menu?.findItem(R.id.action_edit)
+        val phone = contact?.phone?.trim().orEmpty()
+        val canEdit = phone.isNotEmpty() && phone.none {it.isLetter()}
+        editItem?.isEnabled = canEdit
+        editItem?.icon?.alpha = if (canEdit) 255 else 100
         return super.onPrepareOptionsMenu(menu)
     }
 

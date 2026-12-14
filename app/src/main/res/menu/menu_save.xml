@@ -6,6 +6,6 @@
         android:id="@+id/action_save"
         android:icon="@drawable/ic_check"
         android:title="@string/save"
-        app:iconTint="@color/black"
+        app:iconTint="?attr/colorOnPrimary"
         app:showAsAction="always" />
 </menu>

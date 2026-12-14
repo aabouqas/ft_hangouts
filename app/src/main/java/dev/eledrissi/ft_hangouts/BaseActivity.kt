@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.os.PersistableBundle
+import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
@@ -79,5 +80,19 @@ open class BaseActivity : AppCompatActivity() {
         }
         theme.applyStyle(themeRes, true)
         super.onCreate(savedInstanceState)
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
+        val typedValue = android.util.TypedValue()
+        theme.resolveAttribute(com.google.android.material.R.attr.colorOnPrimary, typedValue, true)
+        val onPrimaryColor = typedValue.data
+
+        // Tint the overflow icon (3 dots) if it exists in the toolbar/actionbar
+        val toolbar = findViewById<androidx.appcompat.widget.Toolbar>(androidx.appcompat.R.id.action_bar)
+        toolbar?.overflowIcon?.setTint(onPrimaryColor)
+        toolbar?.setTitleTextColor(onPrimaryColor)
+        toolbar?.navigationIcon?.setTint(onPrimaryColor)
+        toolbar?.setSubtitleTextColor(onPrimaryColor)
+        return super.onPrepareOptionsMenu(menu)
     }
 }

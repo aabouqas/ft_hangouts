@@ -22,6 +22,7 @@
             app:strokeColor="?attr/colorPrimary"
             app:strokeWidth="6dp"
             android:background="@drawable/circle_shape"
+            android:backgroundTint="?attr/colorOnPrimary"
             android:src="@drawable/default_avatar"
             android:scaleType="centerCrop"
             android:clipToOutline="true" />

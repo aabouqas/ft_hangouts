@@ -8,7 +8,7 @@ import dev.eledrissi.ft_hangouts.R
 object ColorHelper {
     fun getCurrentHomeColor(context: Context): Int {
         val sharedPrefs = context.getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
-        val color = sharedPrefs.getInt("header_color", ContextCompat.getColor(context, R.color.cream_yellow))
+        val color = sharedPrefs.getInt("header_color", ContextCompat.getColor(context, R.color.amber_yellow))
         return color
     }
 
